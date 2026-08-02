@@ -1,0 +1,55 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Trained model artifacts (large binary files — download or train, don't commit)
+app/models/*.h5
+app/models/*.pt
+app/models/*.pkl
+app/models/*.joblib
+!app/models/.gitkeep
+
+# Datasets (large — download separately)
+data/*.csv
+data/*.zip
+data/*.tar.gz
+!data/.gitkeep
+!data/intents.json
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# pytest cache
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+
+

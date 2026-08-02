@@ -1,0 +1,3 @@
+# This directory holds trained model artifacts (.h5, .pkl, .joblib).
+# These files are git-ignored because they're large binaries.
+# Train them via the notebooks/ or download from the release.

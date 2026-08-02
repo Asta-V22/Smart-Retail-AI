@@ -1,0 +1,26 @@
+# Core API Framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.0.0
+
+# Computer Vision
+opencv-python-headless>=4.8.0,<5.0.0
+Pillow>=10.0.0
+numpy>=1.24.0
+tensorflow>=2.15.0
+
+# Face Recognition — dlib-bin is a prebuilt wheel so we skip the 20-minute
+# cmake/C++ compile on Windows.  The Dockerfile will install dlib from source
+# for the Linux production image instead.
+dlib-bin>=19.24.0
+face_recognition>=1.3.0
+
+# NLP
+nltk>=3.8.0,<3.10
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0

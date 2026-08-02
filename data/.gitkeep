@@ -1,0 +1,3 @@
+# Datasets and intents.json go here.
+# Large CSV/ZIP files are git-ignored; download them separately.
+# intents.json IS tracked (it's our custom chatbot training data).
