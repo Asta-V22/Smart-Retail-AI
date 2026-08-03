@@ -398,7 +398,9 @@ class ModelPipeline:
         unique_customers = len(set(customer_ids))
 
         # Sentiment breakdown (from runtime log, or training-set fallback)
+        is_live = False
         if self.sentiment_log:
+            is_live = True
             sentiment_breakdown = {}
             for entry in self.sentiment_log:
                 label = entry["label"]
@@ -409,7 +411,6 @@ class ModelPipeline:
                 "Positive": 17261,
                 "Negative": 4210,
                 "Neutral": 1170,
-                "_note": "Training-set distribution (no runtime calls logged yet)",
             }
 
         # Recent visits (last 20)
@@ -420,4 +421,5 @@ class ModelPipeline:
             "unique_customers": unique_customers,
             "sentiment_breakdown": sentiment_breakdown,
             "recent_visits": recent_visits,
+            "is_live": is_live,
         }
