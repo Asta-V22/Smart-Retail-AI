@@ -8,7 +8,7 @@ pydantic>=2.0.0
 opencv-python-headless>=4.8.0,<5.0.0
 Pillow>=10.0.0
 numpy>=1.24.0
-tensorflow>=2.15.0
+tensorflow>=2.21.0
 
 # Face Recognition — dlib-bin is a prebuilt wheel so we skip the 20-minute
 # cmake/C++ compile on Windows.  The Dockerfile will install dlib from source

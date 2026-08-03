@@ -1,26 +1,31 @@
 """
 Pydantic models for API request/response validation.
 
-Each endpoint in the API has a corresponding response (and sometimes request)
-model defined here.  FastAPI uses these for:
+Each endpoint has a corresponding response (and sometimes request) model.
+FastAPI uses these for:
   1. Automatic request validation (rejects malformed input with 422)
   2. Response serialization (guarantees the JSON shape clients expect)
   3. Auto-generated Swagger/OpenAPI docs at /docs
-
-Stub — full models will be implemented in Phase 5.
 """
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 # --- Vision Responses ---
 
 class FaceRecognitionResponse(BaseModel):
     """Response from /recognize-face endpoint."""
-    customer_id: str | None = None
-    status: str  # "recognized", "new_visitor", or "no_face_detected"
-    confidence: float | None = None
+    status: str = Field(..., description="'recognized', 'new_visitor', or 'no_face_detected'")
+    customer_id: str | None = Field(None, description="Matched customer name/ID")
+    confidence: float | None = Field(None, description="1.0 - distance (higher = more similar)")
+    distance: float | None = Field(None, description="Raw Euclidean distance (lower = more similar, threshold 0.6)")
     timestamp: str | None = None
+
+
+class FaceRegisterResponse(BaseModel):
+    """Response from /recognize-face when registering a new face."""
+    status: str = Field(..., description="'registered' or 'no_face_detected'")
+    customer_name: str | None = None
 
 
 class ProductClassificationResponse(BaseModel):
@@ -33,12 +38,12 @@ class ProductClassificationResponse(BaseModel):
 
 class SentimentRequest(BaseModel):
     """Request body for /analyze-sentiment."""
-    text: str
+    text: str = Field(..., min_length=1, description="Text to analyse for sentiment")
 
 
 class SentimentResponse(BaseModel):
     """Response from /analyze-sentiment endpoint."""
-    label: str  # "Positive", "Negative", or "Neutral"
+    label: str = Field(..., description="'Positive', 'Negative', or 'Neutral'")
     confidence: float
 
 
@@ -46,14 +51,15 @@ class SentimentResponse(BaseModel):
 
 class ChatbotRequest(BaseModel):
     """Request body for /chatbot."""
-    message: str
+    message: str = Field(..., min_length=1, description="User's chat message")
 
 
 class ChatbotResponse(BaseModel):
     """Response from /chatbot endpoint."""
     reply: str
-    intent: str | None = None
-    confidence: float | None = None
+    intent: str
+    confidence: float
+    method: str = Field(..., description="'rule', 'ml', or 'fallback'")
 
 
 # --- Dashboard ---

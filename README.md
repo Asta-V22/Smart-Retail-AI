@@ -20,8 +20,14 @@ pip install -r requirements.txt
 # 3. Run the API server
 uvicorn app.main:app --reload --port 8000
 
-# 4. Open Swagger docs
-# http://localhost:8000/docs
+# 4. In a new terminal, run the React frontend dashboard
+cd frontend
+npm install
+npm run dev
+
+# 5. Open the Dashboard and API Docs
+# Dashboard: http://localhost:5173
+# API Docs: http://localhost:8000/docs
 ```
 
 ## Project Structure
@@ -42,6 +48,14 @@ smart-retail-ai/
 ├── Dockerfile
 └── README.md
 ```
+
+## UI Panels (React SPA)
+
+- **Dashboard**: Live aggregate stats and sentiment pie chart. Switches from baseline placeholder to live data upon the first sentiment call.
+- **Chatbot**: Interactive chat window demonstrating the hybrid rule+ML router.
+- **Product Classification**: Upload product images to view the predicted category and confidence.
+- **Face Recognition**: Two-pane interface to register a new customer with a photo, and recognize returning customers.
+- **Sentiment Analysis**: Text input for customer reviews, providing instant Positive/Negative/Neutral labeling.
 
 ## API Endpoints
 

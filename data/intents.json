@@ -1,0 +1,313 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello", "hi there", "hey", "good morning", "good afternoon",
+        "good evening", "hi", "what's up", "howdy", "greetings"
+      ],
+      "responses": [
+        "Hello! Welcome to Smart Retail. How can I help you today?",
+        "Hi there! What can I assist you with?",
+        "Hey! Great to see you. How may I help?"
+      ],
+      "keywords": ["hello", "hi there", "howdy", "greetings"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye", "goodbye", "see you later", "take care", "have a good day",
+        "see you", "goodnight", "bye bye", "farewell", "catch you later"
+      ],
+      "responses": [
+        "Goodbye! Thank you for shopping with us.",
+        "See you next time! Have a great day.",
+        "Take care! We're always here if you need help."
+      ],
+      "keywords": ["goodbye", "farewell", "bye bye"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks", "thank you", "that's helpful", "thanks a lot",
+        "appreciate it", "thank you so much", "many thanks",
+        "that was helpful", "thanks for your help", "cheers"
+      ],
+      "responses": [
+        "You're welcome! Is there anything else I can help with?",
+        "Happy to help! Let me know if you need anything else.",
+        "Glad I could assist! Anything else on your mind?"
+      ],
+      "keywords": []
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order", "check my order status", "order status",
+        "what happened to my order", "when will my order arrive",
+        "is my order shipped", "has my order been dispatched",
+        "I placed an order and want to know the status",
+        "can you check my order", "any update on my order"
+      ],
+      "responses": [
+        "I can help you check your order status. Could you please provide your order number?",
+        "Sure! Please share your order ID and I'll look it up for you.",
+        "Let me check that for you. What's your order number?"
+      ],
+      "keywords": ["order status", "where is my order"]
+    },
+    {
+      "tag": "order_tracking",
+      "patterns": [
+        "track my order", "tracking number", "shipment tracking",
+        "how do I track my package", "where is my package",
+        "tracking information", "give me tracking details",
+        "can I track my delivery", "package tracking",
+        "I need my tracking number"
+      ],
+      "responses": [
+        "You can track your order using the tracking link sent to your email. Need help finding it?",
+        "Your tracking number was emailed when your order shipped. I can resend it if you share your order ID.",
+        "Sure! Please provide your order number and I'll get the tracking details for you."
+      ],
+      "keywords": ["track my order", "tracking number", "shipment tracking"]
+    },
+    {
+      "tag": "returns",
+      "patterns": [
+        "how do I return an item", "return policy", "I want to return something",
+        "can I return this", "what is your return policy",
+        "how to make a return", "return a product", "send something back",
+        "I don't want this anymore", "return process"
+      ],
+      "responses": [
+        "We accept returns within 30 days of purchase. Items must be unworn with tags attached. Would you like to start a return?",
+        "Our return policy allows returns within 30 days. The item should be in its original condition. Shall I guide you through the process?",
+        "You can return most items within 30 days of delivery. Would you like me to initiate a return for you?"
+      ],
+      "keywords": ["return policy", "return an item", "make a return"]
+    },
+    {
+      "tag": "refund",
+      "patterns": [
+        "I want a refund", "how do I get a refund", "refund status",
+        "when will I get my money back", "refund my order",
+        "can I get my money back", "request a refund",
+        "how long does a refund take", "refund process",
+        "I haven't received my refund"
+      ],
+      "responses": [
+        "Refunds are processed within 5-7 business days after we receive the returned item. Can I check a specific refund for you?",
+        "Once we receive your return, the refund is processed within 5-7 business days to your original payment method.",
+        "I can help with your refund. Please provide your order number and I'll check the status."
+      ],
+      "keywords": ["refund", "money back"]
+    },
+    {
+      "tag": "exchange",
+      "patterns": [
+        "I want to exchange this", "can I swap this for another size",
+        "exchange an item", "wrong size need to exchange",
+        "how do I exchange a product", "swap my order",
+        "exchange for a different color", "trade this for another",
+        "I got the wrong size", "can I change my order"
+      ],
+      "responses": [
+        "We'd be happy to help with an exchange! Please share your order number and the item you'd like to swap.",
+        "Exchanges are free within 30 days. What size or color would you like instead?",
+        "Sure! Let me know your order number and what you'd like to exchange it for."
+      ],
+      "keywords": ["exchange", "swap"]
+    },
+    {
+      "tag": "shipping_info",
+      "patterns": [
+        "what are your shipping options", "shipping methods",
+        "do you offer free shipping", "how much is shipping",
+        "shipping cost", "delivery options", "express shipping",
+        "standard shipping", "international shipping",
+        "what shipping do you offer"
+      ],
+      "responses": [
+        "We offer Standard (5-7 days, free over $50), Express (2-3 days, $9.99), and Next-Day ($14.99). Which works for you?",
+        "Free standard shipping on orders over $50! Express and next-day options are also available at checkout.",
+        "Our shipping options: Standard (free over $50), Express ($9.99), and Next-Day ($14.99)."
+      ],
+      "keywords": ["shipping options", "shipping cost", "free shipping"]
+    },
+    {
+      "tag": "delivery_time",
+      "patterns": [
+        "how long does delivery take", "when will I receive my order",
+        "estimated delivery time", "delivery estimate",
+        "how many days for delivery", "when does it arrive",
+        "delivery timeline", "how fast is shipping",
+        "expected delivery date", "when should I expect my package"
+      ],
+      "responses": [
+        "Standard delivery takes 5-7 business days, Express is 2-3 days, and Next-Day arrives tomorrow if ordered before 2 PM.",
+        "Delivery times depend on your shipping method: Standard (5-7 days), Express (2-3 days), or Next-Day.",
+        "Most orders arrive within 5-7 business days with standard shipping. Need it faster? We have express options!"
+      ],
+      "keywords": ["delivery time", "how long does delivery"]
+    },
+    {
+      "tag": "store_hours",
+      "patterns": [
+        "what are your store hours", "when do you open",
+        "when do you close", "are you open today",
+        "store timing", "opening hours", "business hours",
+        "what time do you open", "are you open on weekends",
+        "Sunday hours"
+      ],
+      "responses": [
+        "Our stores are open Monday-Saturday 10 AM to 9 PM, and Sunday 11 AM to 6 PM.",
+        "Store hours: Mon-Sat 10 AM - 9 PM, Sun 11 AM - 6 PM. Holiday hours may vary.",
+        "We're open Monday through Saturday 10-9, and Sundays 11-6. Need a specific store's hours?"
+      ],
+      "keywords": ["store hours", "opening hours", "business hours"]
+    },
+    {
+      "tag": "store_location",
+      "patterns": [
+        "where is your store", "store address", "find a store near me",
+        "store locations", "nearest store", "store finder",
+        "where are you located", "how to find your store",
+        "do you have a store in my area", "store directory"
+      ],
+      "responses": [
+        "You can find our nearest store using the Store Locator on our website. What city are you in?",
+        "We have stores across the country! Check our website's Store Locator or tell me your city.",
+        "I'd love to help you find a store. What's your city or zip code?"
+      ],
+      "keywords": ["store location", "store address", "nearest store"]
+    },
+    {
+      "tag": "sizing_help",
+      "patterns": [
+        "what size should I get", "size guide", "sizing chart",
+        "how do your sizes run", "do you have a size chart",
+        "I'm not sure about the size", "size recommendation",
+        "does this run true to size", "size comparison",
+        "what size fits me"
+      ],
+      "responses": [
+        "Check our size guide on each product page for detailed measurements. What item are you looking at?",
+        "Our sizes generally run true to size. Each product page has a detailed size chart with measurements in inches and cm.",
+        "I recommend checking the size chart on the product page. If you're between sizes, we suggest sizing up for comfort."
+      ],
+      "keywords": ["size guide", "sizing chart", "size recommendation"]
+    },
+    {
+      "tag": "product_availability",
+      "patterns": [
+        "is this item in stock", "product availability",
+        "when will this be back in stock", "out of stock",
+        "do you have this in stock", "stock check",
+        "is this available", "restock date",
+        "can I pre-order this", "sold out alternatives"
+      ],
+      "responses": [
+        "I can check availability for you. Which product are you interested in?",
+        "Product availability varies by location and size. Could you share the item name or SKU?",
+        "If an item is out of stock, you can sign up for restock notifications on the product page."
+      ],
+      "keywords": ["in stock", "out of stock", "availability"]
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": [
+        "what payment methods do you accept", "can I pay with credit card",
+        "do you accept PayPal", "payment options",
+        "how can I pay", "accepted payment methods",
+        "can I use Apple Pay", "payment types",
+        "do you take debit cards", "can I pay in installments"
+      ],
+      "responses": [
+        "We accept Visa, Mastercard, AMEX, PayPal, Apple Pay, and Google Pay. We also offer Buy Now, Pay Later through Klarna.",
+        "You can pay with credit/debit cards, PayPal, Apple Pay, Google Pay, or installments via Klarna.",
+        "We accept all major credit and debit cards, PayPal, and digital wallets. Installment plans are available through Klarna."
+      ],
+      "keywords": ["payment methods", "payment options"]
+    },
+    {
+      "tag": "discount_codes",
+      "patterns": [
+        "do you have any discount codes", "promo code",
+        "coupon code", "any sales going on", "discount",
+        "how to apply a coupon", "promotion", "current offers",
+        "is there a sale", "where do I enter a promo code"
+      ],
+      "responses": [
+        "Sign up for our newsletter to get 15% off your first order! Check our Offers page for current promotions.",
+        "We regularly have sales and promotions. Visit our Deals section or sign up for email alerts to never miss one!",
+        "You can enter promo codes at checkout. Join our newsletter for exclusive discount codes."
+      ],
+      "keywords": ["discount code", "promo code", "coupon"]
+    },
+    {
+      "tag": "loyalty_program",
+      "patterns": [
+        "do you have a loyalty program", "rewards program",
+        "how do loyalty points work", "membership benefits",
+        "how to earn points", "loyalty card",
+        "rewards balance", "point redemption",
+        "VIP membership", "loyalty rewards"
+      ],
+      "responses": [
+        "Yes! Our Smart Rewards program earns you 1 point per dollar spent. 100 points = $5 reward. Sign up is free!",
+        "Join Smart Rewards for free! Earn points on every purchase, get birthday discounts, and enjoy exclusive member sales.",
+        "Our loyalty program offers points on purchases, early access to sales, and special birthday rewards. Want to sign up?"
+      ],
+      "keywords": ["loyalty program", "rewards program", "loyalty points"]
+    },
+    {
+      "tag": "complaint",
+      "patterns": [
+        "I want to make a complaint", "I'm not satisfied",
+        "bad experience", "terrible service", "I'm unhappy with my order",
+        "this is unacceptable", "worst experience",
+        "I want to speak to a manager", "very disappointed",
+        "your service is terrible"
+      ],
+      "responses": [
+        "I'm sorry to hear about your experience. Your feedback is important to us. Could you tell me more about what went wrong?",
+        "I sincerely apologize for the inconvenience. Let me connect you with our customer care team to resolve this.",
+        "We're sorry you had a bad experience. I'll escalate this to our team right away. Could you share your order details?"
+      ],
+      "keywords": ["complaint", "not satisfied", "unacceptable"]
+    },
+    {
+      "tag": "gift_cards",
+      "patterns": [
+        "do you sell gift cards", "buy a gift card",
+        "gift certificate", "gift voucher", "e-gift card",
+        "how to use a gift card", "gift card balance",
+        "can I buy a digital gift card", "gift card options",
+        "check gift card balance"
+      ],
+      "responses": [
+        "We offer physical and digital gift cards from $25 to $500. You can purchase them online or in-store.",
+        "Gift cards are available! Digital gift cards are delivered by email instantly. Physical ones ship free.",
+        "You can check your gift card balance on our website or at any store. Need to purchase one?"
+      ],
+      "keywords": ["gift card", "gift certificate", "gift voucher"]
+    },
+    {
+      "tag": "contact_support",
+      "patterns": [
+        "I want to speak to a human", "talk to a real person",
+        "connect me with an agent", "customer service number",
+        "I need help from a person", "transfer me to support",
+        "speak to customer service", "live agent please",
+        "human agent", "can I call you"
+      ],
+      "responses": [
+        "I'll connect you with a human agent right away. You can also reach us at 1-800-SMART-RETAIL or support@smartretail.com.",
+        "Of course! Our support team is available at 1-800-SMART-RETAIL, or I can transfer you to a live chat agent.",
+        "Let me transfer you to our customer care team. They're available Mon-Fri 8 AM - 10 PM EST."
+      ],
+      "keywords": ["speak to a human", "real person", "live agent", "customer service"]
+    }
+  ]
+}

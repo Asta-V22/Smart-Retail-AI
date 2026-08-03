@@ -1,12 +1,24 @@
 """
-NLP router — handles sentiment analysis endpoint.
+NLP router — sentiment analysis endpoint.
 
-Endpoints:
-  POST /analyze-sentiment  → returns sentiment label + confidence for input text
-
-Stub — endpoint logic will be wired to the ModelPipeline in Phase 5.
+Endpoint:
+  POST /analyze-sentiment → returns sentiment label + confidence for input text
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
+
+from app.schemas import SentimentRequest, SentimentResponse
 
 router = APIRouter(tags=["nlp"])
+
+
+@router.post(
+    "/analyze-sentiment",
+    response_model=SentimentResponse,
+    summary="Analyse text sentiment",
+    description="Returns Positive/Negative/Neutral label with confidence score.",
+)
+async def analyze_sentiment(request: Request, body: SentimentRequest):
+    pipeline = request.app.state.pipeline
+    label, confidence = pipeline.analyze_sentiment(body.text)
+    return SentimentResponse(label=label, confidence=confidence)
