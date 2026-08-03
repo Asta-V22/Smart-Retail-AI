@@ -20,8 +20,14 @@ pip install -r requirements.txt
 # 3. Run the API server
 uvicorn app.main:app --reload --port 8000
 
-# 4. Open Swagger docs
-# http://localhost:8000/docs
+# 4. In a new terminal, run the React frontend dashboard
+cd frontend
+npm install
+npm run dev
+
+# 5. Open the Dashboard and API Docs
+# Dashboard: http://localhost:5173
+# API Docs: http://localhost:8000/docs
 ```
 
 ## Project Structure
